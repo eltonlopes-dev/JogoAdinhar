@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mystery Number Mobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="decor-icons">
+            <span>?</span><span>?</span><span>?</span>
+        </div>
+        
+        <h1>Adivinhação</h1>
+        <p class="description">Pensei em um número de 1 a 100.</p>
+
+        <div class="input-area">
+            <input type="number" id="userGuess" inputmode="numeric" placeholder="00">
+            <button onclick="checkGuess()" id="btnGuess">PALPITAR</button>
+        </div>
+
+        <div id="feedback" class="message">Boa sorte!</div>
+        
+        <div class="stats">
+            Tentativas: <span id="attempts">0</span>
+        </div>
+
+        <div class="history-container">
+            <p>Seus palpites:</p>
+            <div id="historyList" class="history-list"></div>
+        </div>
+
+        <button onclick="resetGame()" class="reset-btn">Novo Jogo</button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

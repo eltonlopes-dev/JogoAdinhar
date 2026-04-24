@@ -1,0 +1,162 @@
+:root {
+    --primary: #00f2ff;
+    --accent: #e94560;
+    --bg: #1a1a2e;
+    --card: #16213e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px; /* Margem de respiro para telas pequenas */
+}
+
+.game-container {
+    background: var(--card);
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 100%;
+    max-width: 400px; /* Não cresce demais no desktop */
+    position: relative;
+    border: 1px solid rgba(0, 242, 255, 0.1);
+}
+
+.decor-icons {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.decor-icons span {
+    font-size: 2.5rem;
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary);
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 { font-size: 1.8rem; margin-bottom: 10px; }
+
+.description { font-size: 1rem; opacity: 0.8; margin-bottom: 25px; }
+
+/* Ajuste da área de input para mobile */
+.input-area {
+    display: flex;
+    flex-direction: column; /* Empilha no celular */
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #0f3460;
+    font-size: 1.5rem; /* Evita zoom no iOS */
+    background: #0f3460;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+    -moz-appearance: textfield;
+}
+
+input:focus { border-color: var(--primary); }
+
+button {
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: var(--primary);
+    color: var(--bg);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
+}
+
+button:active { transform: scale(0.95); }
+
+.message {
+    min-height: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.stats { margin: 15px 0; font-size: 1rem; color: #888; }
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #666;
+    margin-top: 10px;
+    box-shadow: none;
+    font-size: 0.9rem;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Ajuste para telas muito pequenas */
+@media (max-width: 320px) {
+    h1 { font-size: 1.5rem; }
+    .game-container { padding: 20px 15px; }
+}
+
+/* ... adicione ao final do seu CSS ... */
+
+.history-container {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+.history-container p {
+    font-size: 0.8rem;
+    margin: 0 0 8px 0;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap; /* Para os números pularem de linha se forem muitos */
+    gap: 8px;
+    justify-content: center;
+    max-height: 80px; /* Limita a altura no celular */
+    overflow-y: auto; /* Permite scroll se o jogador chutar demais */
+}
+
+.guess-tag {
+    background: #0f3460;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
